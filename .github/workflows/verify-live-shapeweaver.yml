@@ -1,0 +1,44 @@
+name: Verify live Shapeweaver listing
+on:
+  push:
+    branches: [verify-shapeweaver-live-402f4e4]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check actual published HTTPS files against merged catalogue
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {games} from './games.js';
+          const base = 'https://games.mrwalkermaths.com/';
+          const paths = ['index.html','games.js','app.js','assets/previews/shapeweaver.svg'];
+          for (const path of paths) {
+            const url = new URL(path === 'index.html' ? './' : path, base);
+            url.searchParams.set('verify','402f4e4283a9f39b94c8b93a5673158976bc0113');
+            const response = await fetch(url,{signal:AbortSignal.timeout(15000),cache:'no-store'});
+            assert.equal(response.status,200,path);
+            assert.equal(new URL(response.url).origin,new URL(base).origin);
+            const body = await response.text();
+            assert.equal(body.trim(),readFileSync(path,'utf8').trim(),path+' differs from merged source');
+            console.log('LIVE HTTPS 200, exact content match: '+path);
+            if(path === 'games.js') {
+              const {games:live} = await import('data:text/javascript;base64,'+Buffer.from(body).toString('base64'));
+              assert.equal(live.length,14);
+              assert.deepEqual(live.find(g=>g.id==='shapeweaver'),games.find(g=>g.id==='shapeweaver'));
+              console.log('LIVE CATALOGUE: '+JSON.stringify(live.find(g=>g.id==='shapeweaver')));
+            }
+          }
+          const destination = await fetch('https://shapeweaver.mrwalkermaths.com/',{signal:AbortSignal.timeout(15000)});
+          assert.equal(destination.status,200);
+          assert.equal(new URL(destination.url).origin,'https://shapeweaver.mrwalkermaths.com');
+          assert.match(await destination.text(),/Shapeweaver/i);
+          console.log('DESTINATION HTTPS 200: '+destination.url);
+          JS
