@@ -1,11 +1,11 @@
 # Maths Games | Mr Walker Maths
 
-A curated, student-facing directory of 13 original maths games, hosted as a dependency-free static website.
+A curated, student-facing directory of 14 original maths games, hosted as a dependency-free static website.
 
 ## Version 1
 
-- Thirteen approved game cards with concise descriptions, maths topics and course tags.
-- Distinct illustrative previews, four incorporating original artwork copied from the source game repositories.
+- Fourteen approved game cards with concise descriptions, maths topics and course tags.
+- Distinct illustrative previews, five incorporating original artwork copied from the source game repositories.
 - Responsive layouts: three columns on desktop, two on tablets and one on phones.
 - Search matches titles, descriptions, topics and courses. Course and topic filters work together.
 - Keyboard navigation, visible focus states, a useful empty-search state and reduced-motion support.
@@ -14,7 +14,7 @@ A curated, student-facing directory of 13 original maths games, hosted as a depe
 
 ## Artwork note
 
-`assets/previews/` contains **illustrative promotional artwork, not captured gameplay screenshots**. We can replace these with approved 16:9 screenshots in a future review without changing the application. The Index Shuffle, Shadow Bearings, Snowshift and EQUA//NOVA thumbnails reuse original SVG artwork from those games' repositories.
+`assets/previews/` contains **illustrative promotional artwork, not captured gameplay screenshots**. We can replace these with approved 16:9 screenshots in a future review without changing the application. The Index Shuffle, Shadow Bearings, Snowshift, EQUA//NOVA and Shapeweaver thumbnails reuse original SVG artwork from those games' repositories.
 
 ## Run locally
 
@@ -30,7 +30,7 @@ Open `http://localhost:8000/` in a browser. No build step is required.
 npm test
 ```
 
-Checks cover all thirteen selected games, metadata integrity, asset existence, exclusion of unselected games, and page UI contracts.
+Checks cover all fourteen selected games, metadata integrity, asset existence, exclusion of unselected games, and page UI contracts.
 
 ## Before publishing
 

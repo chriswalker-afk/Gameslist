@@ -109,6 +109,27 @@ export const games = [
     "image": "./assets/previews/cannongraphs.svg"
   },
   {
+    "id": "shapeweaver",
+    "title": "Shapeweaver",
+    "category": "geometry",
+    "topics": [
+      "Transformations",
+      "Translation",
+      "Rotation",
+      "Reflection",
+      "Enlargement",
+      "Coordinates"
+    ],
+    "courses": [
+      "KS3",
+      "IGCSE 4MA1",
+      "Foundation"
+    ],
+    "desc": "Cast mathematical spells to reshape a magical world. Translate bridges, rotate gates, reflect objects and enlarge platforms to solve puzzles and find your way.",
+    "url": "https://shapeweaver.mrwalkermaths.com/",
+    "image": "./assets/previews/shapeweaver.svg"
+  },
+  {
     "id": "pileup",
     "title": "Pythagoras Pile Up",
     "category": "geometry",

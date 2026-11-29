@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { games, categories } from '../games.js';
 
-const expected = ['ink','index','quadratics','nova','balance','cannongraphs','pileup','bloop','shadow','snow','sampling','lds','words'];
-test('all thirteen selected sites appear exactly once', () => {
- assert.equal(games.length, 13);
+const expected = ['ink','index','quadratics','nova','balance','cannongraphs','shapeweaver','pileup','bloop','shadow','snow','sampling','lds','words'];
+test('all fourteen selected sites appear exactly once', () => {
+ assert.equal(games.length, 14);
  assert.deepEqual(games.map(g => g.id), expected);
- assert.equal(new Set(games.map(g => g.url)).size, 13);
+ assert.equal(new Set(games.map(g => g.url)).size, 14);
 });
 test('all metadata and local previews are valid', () => {
  const ids = new Set(categories.map(c => c.id));
@@ -49,4 +49,13 @@ test('Cannon Graphs uses its custom domain and graphing curriculum tags', () => 
  assert.equal(game.category, 'algebra');
  for (const course of ['KS3', 'IGCSE 4MA1', 'A level 9MA0']) assert.ok(game.courses.includes(course));
  for (const topic of ['Graph sketching', 'Gradients', 'Quadratic graphs', 'Functions']) assert.ok(game.topics.includes(topic));
+});
+
+test('Shapeweaver uses its custom domain and transformation curriculum tags', () => {
+ const game = games.find(g => g.id === 'shapeweaver');
+ assert.equal(game.url, 'https://shapeweaver.mrwalkermaths.com/');
+ assert.equal(game.category, 'geometry');
+ for (const course of ['KS3', 'IGCSE 4MA1', 'Foundation']) assert.ok(game.courses.includes(course));
+ for (const topic of ['Transformations', 'Translation', 'Rotation', 'Reflection', 'Enlargement', 'Coordinates']) assert.ok(game.topics.includes(topic));
+ assert.equal(game.image, './assets/previews/shapeweaver.svg');
 });
