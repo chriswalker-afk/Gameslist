@@ -109,6 +109,25 @@ export const games = [
     "image": "./assets/previews/cannongraphs.svg"
   },
   {
+    "id": "brew",
+    "title": "Brew & Bother",
+    "category": "algebra",
+    "topics": [
+      "Ratio",
+      "Equivalent ratios",
+      "Sharing in a ratio",
+      "Mixtures"
+    ],
+    "courses": [
+      "KS3",
+      "IGCSE 4MA1",
+      "Foundation"
+    ],
+    "desc": "Run a peculiar potion shop. Measure ingredients, combine exact mixtures and master ratios through nine Academy ranks and an illustrated recipe book.",
+    "url": "https://chriswalker-afk.github.io/brew-and-bother/",
+    "image": "./assets/previews/brew.svg"
+  },
+  {
     "id": "shapeweaver",
     "title": "Shapeweaver",
     "category": "geometry",
