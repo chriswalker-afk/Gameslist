@@ -124,7 +124,7 @@ export const games = [
       "Foundation"
     ],
     "desc": "Run a peculiar potion shop. Measure ingredients, combine exact mixtures and master ratios through nine Academy ranks and an illustrated recipe book.",
-    "url": "https://chriswalker-afk.github.io/brew-and-bother/",
+    "url": "https://brew.mrwalkermaths.com/",
     "image": "./assets/previews/brew.svg"
   },
   {
