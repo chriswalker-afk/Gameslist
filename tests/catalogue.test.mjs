@@ -62,7 +62,7 @@ test('Shapeweaver uses its custom domain and transformation curriculum tags', ()
 
 test('Brew & Bother links to verified production and has ratio curriculum tags', () => {
  const game = games.find(g => g.id === 'brew');
- assert.equal(game.url, 'https://chriswalker-afk.github.io/brew-and-bother/');
+ assert.equal(game.url, 'https://brew.mrwalkermaths.com/');
  assert.equal(game.category, 'algebra');
  for (const course of ['KS3', 'IGCSE 4MA1', 'Foundation']) assert.ok(game.courses.includes(course));
  for (const topic of ['Ratio', 'Equivalent ratios', 'Sharing in a ratio', 'Mixtures']) assert.ok(game.topics.includes(topic));
