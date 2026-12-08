@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -20,6 +21,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    env:
+      PAGES_ARTIFACT: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - name: Check out Gameslist
         uses: actions/checkout@v4
@@ -28,9 +31,51 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload static website
+        id: upload
         uses: actions/upload-pages-artifact@v4
         with:
           path: .
+          name: ${{ env.PAGES_ARTIFACT }}
+      - name: Confirm uploaded artifact is visible to the Pages API
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_ID: ${{ steps.upload.outputs.artifact_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 20); do
+            if ids=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$PAGES_ARTIFACT" --jq '.artifacts | map(select(.expired == false)) | map(.id) | join(",")'); then
+              if [[ "$ids" == "$EXPECTED_ID" ]]; then
+                echo "Exact Pages artifact $EXPECTED_ID is visible"
+                exit 0
+              fi
+            fi
+            sleep 3
+          done
+          echo "::error::Expected Pages artifact did not become uniquely visible"
+          exit 1
       - name: Publish
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}
+      - name: Verify the live catalogue and new preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 20); do
+            ok=1
+            for file in index.html games.js assets/previews/calculuscountdown.svg; do
+              if ! curl --fail --silent --show-error --location --max-time 10 "https://games.mrwalkermaths.com/$file?commit=$GITHUB_SHA&attempt=$attempt" -o "$RUNNER_TEMP/live-file" || ! cmp -s "$file" "$RUNNER_TEMP/live-file"; then
+                ok=0
+              fi
+            done
+            if [[ "$ok" == 1 ]]; then
+              echo "Live catalogue and preview match the deployed commit"
+              sha256sum index.html games.js assets/previews/calculuscountdown.svg
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Live catalogue does not yet match the deployed commit"
+          exit 1
