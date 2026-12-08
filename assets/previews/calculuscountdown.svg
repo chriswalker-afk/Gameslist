@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+<title id="title">Calculus Countdown</title><desc id="desc">Illustrated studio-style blue numbers board with a framed target of six x squared and four starting function cards.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#263b67"/><stop offset="1" stop-color="#0b1129"/></linearGradient>
+ <linearGradient id="board" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#537daf"/><stop offset="1" stop-color="#254474"/></linearGradient>
+ <linearGradient id="slot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#284e92"/><stop offset="1" stop-color="#152d60"/></linearGradient>
+ <radialGradient id="screen"><stop stop-color="#344bbd"/><stop offset="1" stop-color="#132575"/></radialGradient>
+ <pattern id="paper" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#f7f4ec"/><path d="M20 0H0V20" fill="none" stroke="#c3d0e4" stroke-width="1"/></pattern>
+</defs>
+<rect width="640" height="360" fill="url(#bg)"/>
+<text x="320" y="36" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" letter-spacing="4" fill="#e0eaf9">THE CLASSROOM CHALLENGE</text>
+<text x="320" y="67" text-anchor="middle" font-family="system-ui,sans-serif" font-size="27" font-weight="750" fill="#f7f9ff">Calculus <tspan fill="#f5d591">Countdown</tspan></text>
+<rect x="30" y="84" width="580" height="242" rx="5" fill="url(#board)" stroke="#809ac0" stroke-width="3"/>
+<rect x="202" y="100" width="236" height="84" fill="#d3d0c4" stroke="#8f96a8" stroke-width="3"/>
+<rect x="210" y="108" width="220" height="68" fill="url(#screen)"/>
+<text x="320" y="158" text-anchor="middle" font-family="Georgia,serif" font-size="48" fill="#fffdf6">6x<tspan baseline-shift="super" font-size="29">2</tspan></text>
+<g fill="url(#slot)" stroke="#84a1c8" stroke-width="2">
+ <rect x="50" y="198" width="128" height="80"/><rect x="187" y="198" width="128" height="80"/>
+ <rect x="324" y="198" width="128" height="80"/><rect x="461" y="198" width="128" height="80"/>
+</g>
+<path d="M51 200H177 M188 200H314 M325 200H451 M462 200H588" stroke="#111e49" stroke-width="7"/>
+<g font-family="Georgia,serif" text-anchor="middle" font-size="40" fill="#fffdf6">
+ <text x="114" y="252">x<tspan baseline-shift="super" font-size="24">3</tspan></text>
+ <text x="251" y="252">2</text><text x="388" y="252">x</text><text x="525" y="252">x<tspan baseline-shift="super" font-size="24">4</tspan></text>
+</g>
+<g font-family="system-ui,sans-serif" font-size="13" font-weight="600" fill="#e3edff" text-anchor="middle">
+ <text x="320" y="308">DIFFERENTIATE  ·  INTEGRATE  ·  MULTIPLY</text>
+</g>
+<rect x="48" y="330" width="544" height="30" fill="url(#paper)" stroke="#7189ae" stroke-width="3"/>
+</svg>

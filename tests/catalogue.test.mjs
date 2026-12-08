@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { games, categories } from '../games.js';
 
-const expected = ['ink','index','quadratics','nova','balance','cannongraphs','brew','shapeweaver','pileup','bloop','shadow','snow','sampling','lds','words'];
+const expected = ['ink','index','nova','balance','cannongraphs','calculuscountdown','brew','shapeweaver','pileup','bloop','shadow','snow','sampling','lds','words'];
 test('all fifteen selected sites appear exactly once', () => {
  assert.equal(games.length, 15);
  assert.deepEqual(games.map(g => g.id), expected);
@@ -67,4 +67,16 @@ test('Brew & Bother links to verified production and has ratio curriculum tags',
  for (const course of ['KS3', 'IGCSE 4MA1', 'Foundation']) assert.ok(game.courses.includes(course));
  for (const topic of ['Ratio', 'Equivalent ratios', 'Sharing in a ratio', 'Mixtures']) assert.ok(game.topics.includes(topic));
  assert.equal(game.image, './assets/previews/brew.svg');
+});
+
+test('Calculus Countdown links to its custom domain and A level calculus filters', () => {
+ const game = games.find(g => g.id === 'calculuscountdown');
+ assert.equal(game.url, 'https://calculuscountdown.mrwalkermaths.com/');
+ assert.equal(game.category, 'algebra');
+ assert.deepEqual(game.courses, ['A level 9MA0']);
+ for (const topic of ['Differentiation', 'Integration', 'Functions', 'Composition of functions', 'Chain rule']) assert.ok(game.topics.includes(topic));
+ assert.equal(game.image, './assets/previews/calculuscountdown.svg');
+});
+test('Quadratic Vault and its former catalogue listing are absent', () => {
+ assert.ok(!games.some(g => g.id === 'quadratics' || /quadratic-vault/i.test(g.url) || /Quadratics Arcade|Quadratic Vault/i.test(g.title)));
 });

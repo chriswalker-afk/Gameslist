@@ -35,21 +35,6 @@ export const games = [
     "image": "./assets/previews/index.svg"
   },
   {
-    "id": "quadratics",
-    "title": "Quadratics Arcade",
-    "category": "algebra",
-    "topics": [
-      "Factorising",
-      "Quadratic equations"
-    ],
-    "courses": [
-      "IGCSE 4MA1"
-    ],
-    "desc": "Explore six mini-games that turn factorising and solving quadratics into puzzles, missions and competitions.",
-    "url": "https://chriswalker-afk.github.io/quadratic-vault/",
-    "image": "./assets/previews/quadratics.svg"
-  },
-  {
     "id": "nova",
     "title": "EQUA//NOVA",
     "category": "algebra",
@@ -107,6 +92,24 @@ export const games = [
     "desc": "Program graph cannons to guide Pips to safety. Explore 96 puzzles across eight worlds, including locked equations, movable cannons and anchor-placement challenges.",
     "url": "https://cannongraphs.mrwalkermaths.com/",
     "image": "./assets/previews/cannongraphs.svg"
+  },
+  {
+    "id": "calculuscountdown",
+    "title": "Calculus Countdown",
+    "category": "algebra",
+    "topics": [
+      "Differentiation",
+      "Integration",
+      "Functions",
+      "Composition of functions",
+      "Chain rule"
+    ],
+    "courses": [
+      "A level 9MA0"
+    ],
+    "desc": "Combine function cards using calculus to reach a target expression. Generate fresh puzzles at three levels, reveal worked solutions and use an optional countdown clock.",
+    "url": "https://calculuscountdown.mrwalkermaths.com/",
+    "image": "./assets/previews/calculuscountdown.svg"
   },
   {
     "id": "brew",

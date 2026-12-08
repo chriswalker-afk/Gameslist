@@ -1,10 +1,10 @@
 # Maths Games | Mr Walker Maths
 
-A curated, student-facing directory of 14 original maths games, hosted as a dependency-free static website.
+A curated, student-facing directory of 15 original maths games, hosted as a dependency-free static website.
 
 ## Version 1
 
-- Fourteen approved game cards with concise descriptions, maths topics and course tags.
+- Fifteen approved game cards with concise descriptions, maths topics and course tags.
 - Distinct illustrative previews, five incorporating original artwork copied from the source game repositories.
 - Responsive layouts: three columns on desktop, two on tablets and one on phones.
 - Search matches titles, descriptions, topics and courses. Course and topic filters work together.
@@ -30,7 +30,7 @@ Open `http://localhost:8000/` in a browser. No build step is required.
 npm test
 ```
 
-Checks cover all fourteen selected games, metadata integrity, asset existence, exclusion of unselected games, and page UI contracts.
+Checks cover all fifteen selected games, metadata integrity, asset existence, exclusion of unselected games, and page UI contracts.
 
 ## Before publishing
 
@@ -40,4 +40,4 @@ Checks cover all fourteen selected games, metadata integrity, asset existence, e
 - [ ] Enable GitHub Pages when this pull request has been reviewed and merged.
 - [ ] Configure a custom domain only after deciding on the final hostname.
 
-The excluded prototypes Yangzhou and Graphlings are intentionally not listed.
+The excluded prototypes Yangzhou and Graphlings are intentionally not listed. Quadratic Vault (formerly listed as Quadratics Arcade) was removed at the site owner's request; Calculus Countdown is included in its place in the catalogue.
